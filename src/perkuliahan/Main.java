@@ -12,6 +12,9 @@ import perkuliahan.observer.LogAkademik;
 import perkuliahan.observer.NotifikasiDosenWali;
 import perkuliahan.observer.NotifikasiMahasiswa;
 import perkuliahan.singleton.DatabaseAkademik;
+import perkuliahan.strategy.SkalaKetat;
+import perkuliahan.strategy.SkalaPenilaian;
+import perkuliahan.strategy.SkalaStandar;
 
 /**
  * Titik masuk program: simulasi alur Sistem Informasi Perkuliahan
@@ -71,5 +74,23 @@ public class Main {
         System.out.println("> Siti mengundurkan diri (detach), lalu nilai diumumkan:");
         kelasPBO.detach(siti);
         kelasPBO.umumkanNilai();
+
+        // ===== 4. STRATEGY =====
+        System.out.println("\n=== 4. STRATEGY: Skala Penilaian ===");
+        SistemNilaiLama sistemLama = new SistemNilaiLama();
+        for (SkalaPenilaian skala : List.of(new SkalaStandar(), new SkalaKetat())) {
+            System.out.println(skala.getNama() + ":");
+            LayananNilai layanan = new NilaiLamaAdapter(sistemLama, skala);
+            for (String nim : List.of("2201001", "2201002")) {
+                Mahasiswa m = db1.getMahasiswa(nim);
+                String h1 = layanan.getNilaiHuruf(nim, "IF201");
+                double b1 = layanan.getBobot(nim, "IF201");
+                String h2 = layanan.getNilaiHuruf(nim, "IF202");
+                double b2 = layanan.getBobot(nim, "IF202");
+                double ips = (b1 * 3 + b2 * 3) / 6.0;
+                System.out.printf("  %-4s : IF201 %s (%.1f), IF202 %s (%.1f) -> IPS %.2f%n",
+                        m.getNama(), h1, b1, h2, b2, ips);
+            }
+        }
     }
 }
