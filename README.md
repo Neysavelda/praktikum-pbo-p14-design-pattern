@@ -1,16 +1,18 @@
 # Sistem Informasi Perkuliahan — Contoh Penerapan Design Pattern
 
-Mini project Java yang menerapkan tiga design pattern GoF:
+Mini project Java yang menerapkan lima design pattern GoF:
 
 | Pattern | Kategori | Kelas |
 |---|---|---|
 | Singleton | Creational | `singleton/DatabaseAkademik` |
 | Adapter | Structural | `adapter/LayananNilai` (Target), `adapter/SistemNilaiLama` (Adaptee), `adapter/NilaiLamaAdapter` (Adapter) |
 | Observer | Behavioral | `observer/KelasKuliah` (Subject), `observer/PengamatKelas` (Observer), `observer/NotifikasiMahasiswa`, `observer/NotifikasiDosenWali`, `observer/LogAkademik` (Concrete Observer) |
+| Strategy | Behavioral | `strategy/SkalaPenilaian` (Strategy), `strategy/SkalaStandar`, `strategy/SkalaKetat` (Concrete Strategy) |
+| Command | Behavioral | `command/PerintahKrs` (Command), `command/AmbilMataKuliah`, `command/BatalMataKuliah` (Concrete Command), `command/RiwayatKrs` (Invoker), `command/KrsMahasiswa` (Receiver) |
 
 ## Struktur folder
 
-```
+```text
 SistemPerkuliahan/
 ├── README.md
 └── src/
@@ -25,12 +27,22 @@ SistemPerkuliahan/
         │   ├── LayananNilai.java
         │   ├── SistemNilaiLama.java
         │   └── NilaiLamaAdapter.java
-        └── observer/
-            ├── PengamatKelas.java
-            ├── KelasKuliah.java
-            ├── NotifikasiMahasiswa.java
-            ├── NotifikasiDosenWali.java
-            └── LogAkademik.java
+        ├── observer/
+        │   ├── PengamatKelas.java
+        │   ├── KelasKuliah.java
+        │   ├── NotifikasiMahasiswa.java
+        │   ├── NotifikasiDosenWali.java
+        │   └── LogAkademik.java
+        ├── strategy/
+        │   ├── SkalaPenilaian.java
+        │   ├── SkalaStandar.java
+        │   └── SkalaKetat.java
+        └── command/
+            ├── PerintahKrs.java
+            ├── KrsMahasiswa.java
+            ├── AmbilMataKuliah.java
+            ├── BatalMataKuliah.java
+            └── RiwayatKrs.java
 ```
 
 ## Cara menjalankan (Java 11+)

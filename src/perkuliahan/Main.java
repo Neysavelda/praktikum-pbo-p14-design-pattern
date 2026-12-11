@@ -15,6 +15,10 @@ import perkuliahan.singleton.DatabaseAkademik;
 import perkuliahan.strategy.SkalaKetat;
 import perkuliahan.strategy.SkalaPenilaian;
 import perkuliahan.strategy.SkalaStandar;
+import perkuliahan.command.AmbilMataKuliah;
+import perkuliahan.command.BatalMataKuliah;
+import perkuliahan.command.KrsMahasiswa;
+import perkuliahan.command.RiwayatKrs;
 
 /**
  * Titik masuk program: simulasi alur Sistem Informasi Perkuliahan
@@ -92,5 +96,30 @@ public class Main {
                         m.getNama(), h1, b1, h2, b2, ips);
             }
         }
+        
+        // ===== 5. COMMAND =====
+        System.out.println("\n=== 5. COMMAND: KRS dengan Undo ===");
+        db1.tambahMataKuliah(new MataKuliah("IF203", "Struktur Data", 3));
+        db1.tambahMataKuliah(new MataKuliah("IF204", "Jaringan Komputer", 3));
+
+        Mahasiswa andiMhs = db1.getMahasiswa("2201001");
+        KrsMahasiswa krsAndi = new KrsMahasiswa(andiMhs, 9);
+        RiwayatKrs riwayat = new RiwayatKrs();
+
+        System.out.println("> Andi mengisi KRS (batas 9 SKS):");
+        riwayat.jalankan(new AmbilMataKuliah(krsAndi, db1.getMataKuliah("IF201")));
+        riwayat.jalankan(new AmbilMataKuliah(krsAndi, db1.getMataKuliah("IF202")));
+        riwayat.jalankan(new AmbilMataKuliah(krsAndi, db1.getMataKuliah("IF203")));
+        riwayat.jalankan(new AmbilMataKuliah(krsAndi, db1.getMataKuliah("IF204")));
+        riwayat.jalankan(new AmbilMataKuliah(krsAndi, db1.getMataKuliah("IF201")));
+        System.out.println("  " + krsAndi.ringkasan());
+
+        System.out.println("> Andi menghapus IF202, lalu menekan undo dua kali:");
+        riwayat.jalankan(new BatalMataKuliah(krsAndi, db1.getMataKuliah("IF202")));
+        System.out.println("  " + krsAndi.ringkasan());
+        riwayat.undo();
+        System.out.println("  " + krsAndi.ringkasan());
+        riwayat.undo();
+        System.out.println("  " + krsAndi.ringkasan());
     }
 }
